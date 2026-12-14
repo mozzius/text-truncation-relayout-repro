@@ -1,0 +1,22 @@
+breakpoint set -n "-[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]"
+continue
+bt 6
+po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+continue
+po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+continue
+po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+continue
+po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+continue
+po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+continue
+po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+continue
+po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+continue
+po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+continue
+po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+continue
+kill

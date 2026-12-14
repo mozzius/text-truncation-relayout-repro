@@ -1,0 +1,98 @@
+(lldb) process attach --name ReproducerApp --waitfor
+Process <pid> stopped
+* thread #1, stop reason = signal SIGSTOP
+Target 0: (ReproducerApp) stopped.
+(lldb) command source -s 0 'stops.lldb'
+Executing commands in 'stops.lldb'.
+(lldb) breakpoint set -n "-[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]"
+Breakpoint 1: no locations (pending).
+WARNING:  Unable to resolve breakpoint to any actual locations.
+(lldb) continue
+1 location added to breakpoint 1
+Process <pid> resuming
+Process <pid> stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+      frame #0: UIFoundation`-[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]
+Target 0: (ReproducerApp) stopped.
+(lldb) bt 6
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+  * frame #0: UIFoundation`-[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]
+    frame #1: UIFoundation`-[NSTextStorage _notifyEdited:range:changeInLength:invalidatedRange:] + 124
+    frame #2: UIFoundation`-[NSTextStorage endEditing] + 80
+    frame #3: UIFoundation`__NSConcreteTextStorageLockedForwarding + 80
+    frame #4: UIFoundation`-[NSConcreteTextStorage removeAttribute:range:] + 72
+    frame #5: ReproducerApp`__83-[RCTTextLayoutManager processTruncatedAttributedText:textContainer:layoutManager:]_block_invoke
+(lldb) po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+Row 9 meta: Lo
+(lldb) continue
+Process <pid> resuming
+Process <pid> stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+      frame #0: UIFoundation`-[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]
+Target 0: (ReproducerApp) stopped.
+(lldb) po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+Row 9 meta: Lo
+(lldb) continue
+Process <pid> resuming
+Process <pid> stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+      frame #0: UIFoundation`-[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]
+Target 0: (ReproducerApp) stopped.
+(lldb) po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+Row 9 meta: Lo
+(lldb) continue
+Process <pid> resuming
+Process <pid> stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+      frame #0: UIFoundation`-[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]
+Target 0: (ReproducerApp) stopped.
+(lldb) po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+Row 9 body: Lo
+(lldb) continue
+Process <pid> resuming
+Process <pid> stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+      frame #0: UIFoundation`-[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]
+Target 0: (ReproducerApp) stopped.
+(lldb) po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+Row 9 body: Lo
+(lldb) continue
+Process <pid> resuming
+Process <pid> stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+      frame #0: UIFoundation`-[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]
+Target 0: (ReproducerApp) stopped.
+(lldb) po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+Row 9 body: Lo
+(lldb) continue
+Process <pid> resuming
+Process <pid> stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+      frame #0: UIFoundation`-[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]
+Target 0: (ReproducerApp) stopped.
+(lldb) po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+Row 9 name: a 
+(lldb) continue
+Process <pid> resuming
+Process <pid> stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+      frame #0: UIFoundation`-[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]
+Target 0: (ReproducerApp) stopped.
+(lldb) po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+Row 9 name: a 
+(lldb) continue
+Process <pid> resuming
+Process <pid> stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+      frame #0: UIFoundation`-[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]
+Target 0: (ReproducerApp) stopped.
+(lldb) po [[(NSTextStorage *)$x2 string] substringToIndex:14]
+Row 9 name: a 
+(lldb) continue
+Process <pid> resuming
+Process <pid> stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+      frame #0: UIFoundation`-[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]
+Target 0: (ReproducerApp) stopped.
+(lldb) kill
+Process <pid> exited with status = 9 (0x00000009) killed

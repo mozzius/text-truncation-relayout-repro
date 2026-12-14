@@ -1,0 +1,27 @@
+tools/count-edits.m output, Release build, iPhone 17 simulator (iOS 27.2), Xcode 27.2,
+react-native 0.89.0 built from source. Identical on every run (3 runs of each).
+
+First render only (launch, no scrolling; FlatList draws rows 0-89):
+
+  stock    [count-edits] truncationPasses=272 textStorageEdits=810 editsInFixup=810 editsOnColouredRows=27 layoutFills=1354
+  patched  [count-edits] truncationPasses=272 textStorageEdits=18  editsInFixup=18  editsOnColouredRows=18 layoutFills=562
+
+Launch with -autoScroll 1 (all 300 rows drawn once):
+
+  stock    [count-edits] truncationPasses=902 textStorageEdits=2700 editsInFixup=2700 editsOnColouredRows=90 layoutFills=4504
+  patched  [count-edits] truncationPasses=902 textStorageEdits=60   editsInFixup=60   editsOnColouredRows=60 layoutFills=1864
+
+truncationPasses = calls to -[RCTTextLayoutManager processTruncatedAttributedText:...]
+                   (300 rows x 3 truncated Texts + the 2 untruncated header Texts)
+textStorageEdits = calls to -[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]
+editsInFixup     = the subset made inside processTruncatedAttributedText:
+layoutFills      = calls to -[NSLayoutManager _fillLayoutHoleForCharacterRange:desiredNumberOfLines:isSoft:]
+
+Stock: 3 edits per truncated Text (remove foreground, add foreground, remove background).
+Patched: 2 edits per coloured row body (remove + add foreground), none anywhere else.
+
+lldb, auto-continue breakpoint on -[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]
+attached from launch, patched build: 18 hits (first render), 60 hits (-autoScroll 1), all of them on
+"Row N body" strings ending in #this-hashtag-is-truncated. The same breakpoint on the stock build slows
+the launch so much (hundreds of stops) that iOS takes the app off screen before the list finishes
+drawing, so use the counter (or a stopping breakpoint, see lldb-stock.txt) there.

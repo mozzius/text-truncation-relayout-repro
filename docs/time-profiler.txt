@@ -1,0 +1,29 @@
+Time Profiler (xctrace, 1 ms sampling), Release build, iPhone 17 simulator (iOS 27.2) on an
+Apple Silicon Mac, react-native 0.89.0 built from source. 25 s recording from launch with
+-autoScroll 1. Main thread only. Simulator numbers: use them for the before/after ratio, not
+as absolute costs.
+
+                                               stock                 patched
+  -[RCTTextLayoutManager drawAttributedString:...]
+                                       run 1   752 ms                264 ms
+                                       run 2   807 ms                235 ms
+                                       run 3   704 ms                237 ms
+  -[RCTTextLayoutManager processTruncatedAttributedText:...]
+                                       run 1   529 ms                 22 ms
+                                       run 2   574 ms                 22 ms
+                                       run 3   493 ms                 14 ms
+
+Where the stock processTruncatedAttributedText: time goes (run 3, 493 samples):
+  462 under -[NSLayoutManager _fillLayoutHoleForCharacterRange:desiredNumberOfLines:isSoft:]
+  426 under NSATSTypesetter
+  492 under -[NSConcreteTextStorage removeAttribute:range:] or addAttribute:value:range:
+  i.e. removeAttribute/addAttribute -> -[NSTextStorage endEditing]
+       -> -[NSLayoutManager textStorage:edited:range:changeInLength:invalidatedRange:]
+       -> invalidation, and the next line-fragment enumeration step lays the text out again.
+
+Patched: the remaining 14-22 ms is entirely the edits on the 30 coloured rows, where the fix-up
+still has to recolour the truncated range.
+
+A separate benchmark on a physical iPhone 14 (Release, a 30 s scroll through a 1000-row
+feed-like FlatList) measured ~475 ms of the ~1,086 ms main-thread drawAttributedString: time in
+this fix-up with stock RN, and ~3 ms with the patch.
